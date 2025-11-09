@@ -26,7 +26,6 @@
   }
 }
 
-// Layout styles
 .resultados-base {
   width: 100%;
   min-height: 100vh;
@@ -184,9 +183,9 @@
   }
 }
 
-.dimensiones-item {
+/* .dimensiones-item {
   display: flex;
-  flex-wrap: wrap; // allow wrapping
+  flex-wrap: wrap;
   gap: 20px;
   justify-content: center;
   padding-bottom: 1rem;
@@ -194,13 +193,14 @@
   border-bottom: 1px solid #ddd;
 
   .katex-display {
-    flex: 1 1 100%; // let each formula take full width if needed
+    flex: 1 1 100%;
     white-space: normal;
   }
 
   &:last-child {
-    border-bottom: none; // remove from last block
+    border-bottom: none;
     margin-bottom: 0;
     padding-bottom: 0;
   }
 }
+ */
