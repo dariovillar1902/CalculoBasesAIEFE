@@ -72,13 +72,15 @@ const ImportButtons: React.FC<ImportButtonsProps> = ({
         onChange={handleImportFile}
         ref={fileInputRef}
         className="hiddenInput"
+        aria-label="Archivo a importar"
+        tabIndex={-1}
       />
 
       {/* Botón para descargar la plantilla base */}
       <button
         type="button"
         onClick={() => window.open("/BaseHormigon.xlsx", "_blank")}
-        className="downloadButton"
+        className="downloadButton boton boton-borde"
       >
         {importing ? "" : "Descargar plantilla"}
       </button>
@@ -87,10 +89,10 @@ const ImportButtons: React.FC<ImportButtonsProps> = ({
       <button
         type="button"
         onClick={handleImportClick}
-        className="importButton"
+        className="importButton boton boton-borde"
         disabled={importing}
       >
-        {importing ? "Importando..." : "Importar archivo"}
+        {importing ? "Importando…" : "Importar archivo"}
       </button>
     </div>
   );

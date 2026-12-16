@@ -92,6 +92,7 @@ const NuevaBaseForm: React.FC = () => {
           const { data } = await api.get<BaseHormigon>(
             `baseshormigon/${baseId}`
           );
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
           const { id, ...rest } = data; // extrae id y guarda solo los campos editables
           setFormData(rest);
         } catch (err) {
@@ -162,7 +163,7 @@ const NuevaBaseForm: React.FC = () => {
   };
 
   return (
-    <div className="container">
+    <div className="container pagina">
       {/* Componente para importar Excel o descargar plantilla */}
       <ImportButtons
         importing={importing}
@@ -171,11 +172,15 @@ const NuevaBaseForm: React.FC = () => {
         navigate={navigate}
       />
 
-      <div className="card">
-        <h2 className="title">Crear Nueva Base</h2>
+      <div className="card panel">
+        <h1 className="title titulo-panel">Crear Nueva Base</h1>
 
         {/* Imagen ilustrativa de cargas */}
-        <img src="/fotoCargas.png" className="fotoCargas" />
+        <img
+          src="/fotoCargas.png"
+          className="fotoCargas"
+          alt="Esquema de cargas sobre la base: columna con esfuerzo axil P y momento Md, base de altura h y lados Lx"
+        />
 
         <form onSubmit={handleSubmit} className="formGrid">
           {/* Campo de nombre */}
@@ -199,7 +204,8 @@ const NuevaBaseForm: React.FC = () => {
           <div className="fullWidth">
             <button
               type="button"
-              className="toggleAdvancedButton"
+              className="toggleAdvancedButton boton boton-borde"
+              aria-expanded={mostrarAvanzados}
               onClick={() => setMostrarAvanzados(!mostrarAvanzados)}
             >
               {mostrarAvanzados
@@ -222,10 +228,10 @@ const NuevaBaseForm: React.FC = () => {
 
           {/* Botón de submit */}
           <div className="fullWidth">
-            <button type="submit" className="submitButton" disabled={isSubmitting}>
+            <button type="submit" className="submitButton boton boton-solido" disabled={isSubmitting}>
               {isSubmitting ? (
                 <span className="submitSpinner">
-                  <span className="spinner" /> Guardando...
+                  <span className="spinner" /> Guardando…
                 </span>
               ) : (
                 baseId ? "Guardar cambios" : "Crear Base"

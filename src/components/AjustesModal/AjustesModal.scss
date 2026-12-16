@@ -1,70 +1,100 @@
 .ajustes-modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: rgba(26, 10, 6, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2000;
+  padding: 1rem;
+  overscroll-behavior: contain;
 }
 
 .ajustes-modal {
-  background: #ffffff;
-  padding: 1.75rem;
-  border-radius: 12px;
+  background: var(--chapa);
+  border: var(--marco);
+  border-radius: var(--radio);
+  padding: 1.5rem;
   width: 580px;
-  max-width: 90vw;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-  animation: scaleFade 0.2s ease-out;
+  max-width: 100%;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
+  animation: ajustesEntrada 180ms var(--salida);
 }
 
 .ajustes-modal h2 {
-  margin-bottom: 1rem;
-  color: #222;
-  font-size: 1.4rem;
-  font-weight: 600;
+  margin: -1.5rem -1.5rem 1.25rem;
+  padding: 0.875rem 1.5rem;
+  background: var(--tinta);
+  color: var(--chapa);
+  font-variation-settings: "wdth" 72;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.375rem;
 }
 
 .ajuste-item {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.8rem;
-  color: #444;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--linea);
+  color: var(--tinta);
   font-size: 1rem;
+  cursor: pointer;
+
+  input {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--tinta);
+  }
+}
+
+.ajustes-section {
+  margin-top: 1.25rem;
+
+  h3 {
+    font-variation-settings: "wdth" 72;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--tinta);
+  }
+
+  li + li {
+    margin-top: 0.375rem;
+  }
 }
 
 .close-btn {
-  margin-top: 1.2rem;
+  margin-top: 1.5rem;
   width: 100%;
-  background: #3b82f6;
-  color: white;
-  border: none;
-  padding: 0.6rem;
-  border-radius: 8px;
+  min-height: 2.75rem;
+  background: var(--tinta);
+  color: var(--chapa);
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  font-weight: 700;
   font-size: 1rem;
-  cursor: pointer;
-  transition: 0.2s;
+  transition: background-color 150ms var(--salida);
+
+  &:hover {
+    background: var(--fenolico-claro);
+    border-color: var(--fenolico-claro);
+  }
 }
 
-.close-btn:hover {
-  background: #2563eb;
-}
-
-@keyframes scaleFade {
+@keyframes ajustesEntrada {
   from {
     opacity: 0;
-    transform: scale(0.92);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
-}
-
-.ajustes-section h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 0.6rem;
-  color: #000;
 }

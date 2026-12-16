@@ -1,4 +1,4 @@
-import { useEffect, useState, type JSX } from "react";
+import { useEffect, useState, type CSSProperties, type JSX } from "react";
 import { useLocation } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../store/hooks.ts";
 
@@ -246,7 +246,13 @@ const ResultadosBase: React.FC = () => {
     }
   };
   // Si todavía se está cargando la base → mostramos un spinner inicial
-  if (loading.base || !base) return <div className="spinner" />;
+  if (loading.base || !base)
+    return (
+      <div className="carga-inicial" role="status">
+        <div className="spinner" aria-hidden="true" />
+        <p>Cargando base…</p>
+      </div>
+    );
 
   // ---------------------------------------------------------
   // Contenedor de cada paso con su componente asociado
@@ -368,10 +374,9 @@ const ResultadosBase: React.FC = () => {
       <div
         key="diagramas"
         className="fade-in diagramas-container"
-        style={{ justifyContent: "center", gap: "20px" }}
       >
         <div className="estructura-diagrama">
-          <h3>PLANTA</h3>
+          <h3>Planta</h3>
           <DiagramaPlantaBase
             dimensionesBase={dimensionesBase}
             calculoArmadura={calculoArmadura}
@@ -380,7 +385,7 @@ const ResultadosBase: React.FC = () => {
         </div>
 
         <div className="estructura-diagrama">
-          <h3>VISTA X</h3>
+          <h3>Vista X</h3>
           <DiagramaVistaXBase
             dimensionesBase={dimensionesBase}
             baseHormigon={base}
@@ -388,7 +393,7 @@ const ResultadosBase: React.FC = () => {
         </div>
 
         <div className="estructura-diagrama">
-          <h3>VISTA Y</h3>
+          <h3>Vista Y</h3>
           <DiagramaVistaYBase
             dimensionesBase={dimensionesBase}
             baseHormigon={base}
@@ -410,44 +415,79 @@ const ResultadosBase: React.FC = () => {
   // Render principal del componente
   // ----------------------------------------------------------------
   return (
-    <div className="resultados-base">
-      {/* Botones de exportación */}
-      <div className="export-buttons flex space-x-4 mb-4">
-        <button
-          onClick={() =>
-            handleExport(exportBaseHormigonExcel, "BaseHormigon.xlsx")
-          }
-          className="icon-btn bg-green-600 hover:bg-green-700"
-          title="Exportar a Excel"
-        >
-          <FontAwesomeIcon icon={faFileExcel} size="lg" />
-        </button>
+    <div className="resultados-base pagina">
+      {/* Cartel de la base: nombre y datos de entrada */}
+      <section className="cartel panel" aria-labelledby="cartel-titulo">
+        <h1 id="cartel-titulo" className="cartel-titulo">
+          <span className="cartel-rotulo">Resultados</span>
+          {base.nombre}
+        </h1>
+        <dl className="cartel-filas">
+          {[
+            ["Esfuerzo axil", base.esfuerzoAxil],
+            ["Carga admisible", base.cargaAdmisible],
+            ["Corte X", base.corteX],
+            ["Corte Y", base.corteY],
+            ["Momento X", base.momentoX],
+            ["Momento Y", base.momentoY],
+          ].map(([label, dato]) => {
+            const par = dato as { valor: number; unidad: string };
+            return (
+              <div key={label as string} className="cartel-fila">
+                <dt>{label as string}</dt>
+                <dd>
+                  {par.valor} <span className="cartel-unidad">{par.unidad}</span>
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
 
-        <button
-          onClick={() =>
-            handleExport(exportBaseHormigonCsv, "BaseHormigon.csv")
-          }
-          className="icon-btn bg-yellow-600 hover:bg-yellow-700"
-          title="Exportar a CSV"
-        >
-          <FontAwesomeIcon icon={faFileCsv} size="lg" />
-        </button>
+        <div className="cartel-acciones">
+          {/* Botones de exportación */}
+          <div className="export-buttons" role="group" aria-label="Exportar resultados">
+            <button
+              type="button"
+              onClick={() =>
+                handleExport(exportBaseHormigonExcel, "BaseHormigon.xlsx")
+              }
+              className="boton boton-borde"
+              title="Exportar a Excel"
+            >
+              <FontAwesomeIcon icon={faFileExcel} aria-hidden="true" />
+              Excel
+            </button>
 
-        <button
-          onClick={() =>
-            handleExport(exportBaseHormigonPdf, "BaseHormigon.pdf")
-          }
-          className="icon-btn bg-red-600 hover:bg-red-700"
-          title="Exportar a PDF"
-        >
-          <FontAwesomeIcon icon={faFilePdf} size="lg" />
-        </button>
-      </div>
+            <button
+              type="button"
+              onClick={() =>
+                handleExport(exportBaseHormigonCsv, "BaseHormigon.csv")
+              }
+              className="boton boton-borde"
+              title="Exportar a CSV"
+            >
+              <FontAwesomeIcon icon={faFileCsv} aria-hidden="true" />
+              CSV
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                handleExport(exportBaseHormigonPdf, "BaseHormigon.pdf")
+              }
+              className="boton boton-borde"
+              title="Exportar a PDF"
+            >
+              <FontAwesomeIcon icon={faFilePdf} aria-hidden="true" />
+              PDF
+            </button>
+          </div>
 
       {/* Botón para avanzar pasos manualmente */}
       {!automatico && currentStep < steps.length && (
         <button
-          className="bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-blue-700 mb-4"
+          type="button"
+          className="boton boton-solido"
           onClick={handleNextStep}
         >
           Continuar Procesamiento
@@ -455,14 +495,14 @@ const ResultadosBase: React.FC = () => {
       )}
 
       {/* Selección manual de diámetros */}
-      <div className="flex space-x-4 items-center mb-4">
+      <div className="diametros">
         {["X", "Y"].map((dir) => {
           const value = dir === "X" ? barraX : barraY;
           const setter = dir === "X" ? setBarraX : setBarraY;
           const otherValue = dir === "X" ? barraY : barraX;
 
           return (
-            <label key={dir} className="text-gray-800">
+            <label key={dir} className="diametro">
               Diámetro Barras {dir} (mm):
               <select
                 value={value ?? ""}
@@ -481,7 +521,7 @@ const ResultadosBase: React.FC = () => {
                     );
                   }
                 }}
-                className="ml-2 px-2 py-1 border rounded-md w-24 bg-white text-black"
+                className="diametro-select"
               >
                 <option value="" disabled>
                   Seleccionar
@@ -497,15 +537,23 @@ const ResultadosBase: React.FC = () => {
         })}
       </div>
 
-      {/* Título */}
-      <h2>Resultados - {base.nombre}</h2>
+        </div>
 
-      {/* Barra de progreso */}
-      <div className="progress-bar-container">
-        <div className="progress-bar" style={{ width: `${progress}%` }} />
-      </div>
+        {/* Barra de progreso: una estación por paso del cálculo */}
+        <div
+          className="progress-bar-container"
+          role="progressbar"
+          aria-label="Progreso del cálculo"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
+          style={{ "--estaciones": steps.length || 1 } as CSSProperties}
+        >
+          <div className="progress-bar" style={{ width: `${progress}%` }} />
+        </div>
 
-      <p className="status-message">{statusMessage}</p>
+        <p className="status-message" aria-live="polite">{statusMessage}</p>
+      </section>
 
       {/* Render dinámico de los pasos */}
       <div className="resultados-steps">

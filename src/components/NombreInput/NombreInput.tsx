@@ -12,12 +12,14 @@ interface NombreInputProps {
 const NombreInput: React.FC<NombreInputProps> = ({ value, onChange }) => (
   <div className="fullWidth">
     {/* Etiqueta del campo */}
-    <label className="label">Nombre</label>
+    <label className="label" htmlFor="campo-nombre">Nombre</label>
 
     {/* Input controlado: el valor viene por props y onChange actualiza el estado padre */}
     <input
       type="text"
+      id="campo-nombre"
       name="nombre"
+      autoComplete="off"
       value={value}
       onChange={onChange}
       maxLength={140} // Limita la longitud del nombre

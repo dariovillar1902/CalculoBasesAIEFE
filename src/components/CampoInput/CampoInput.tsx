@@ -29,21 +29,26 @@ const CampoInput: React.FC<CampoInputProps> = ({
   return (
     <div>
       {/* Etiqueta del campo con ícono de ayuda */}
-      <label className="label">
-        {formatLabel(name)}
-        <span className="tooltipWrapper">
-          {/* Ícono que muestra una descripción al pasar el mouse */}
-          <FontAwesomeIcon icon={faCircleInfo} className="tooltipIcon" />
-          <span className="tooltipText">{fieldDescriptions[name]}</span>
+      <div className="label">
+        <label htmlFor={`campo-${name}`}>{formatLabel(name)}</label>
+        <span className="tooltipWrapper" tabIndex={0} aria-describedby={`ayuda-${name}`}>
+          {/* Ícono que muestra una descripción al pasar el mouse o con foco */}
+          <FontAwesomeIcon icon={faCircleInfo} className="tooltipIcon" aria-hidden="true" />
+          <span className="tooltipText" role="tooltip" id={`ayuda-${name}`}>
+            {fieldDescriptions[name]}
+          </span>
         </span>
-      </label>
+      </div>
 
       {/* Grupo que contiene el input numérico y el selector de unidad */}
       <div className="inputGroup">
         {/* Campo para ingresar el valor numérico */}
         <input
           type="number"
+          id={`campo-${name}`}
           name={name}
+          inputMode="decimal"
+          autoComplete="off"
           value={data && data.valor !== 0 ? data.valor : undefined} // Evita mostrar "0" por defecto
           onChange={onChange}
           className="input inputNumber"
@@ -53,6 +58,7 @@ const CampoInput: React.FC<CampoInputProps> = ({
         {/* Selector para elegir la unidad correspondiente al tipo de dato */}
         <select
           className="selectUnit"
+          aria-label={`Unidad de ${formatLabel(name)}`}
           value={data && data.unidad}
           onChange={(e) => onUnitChange(e.target.value)}
         >
