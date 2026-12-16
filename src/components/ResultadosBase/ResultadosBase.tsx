@@ -54,6 +54,7 @@ import {
 import type { AnyAction } from "redux";
 import type { RootState } from "../../store/index.ts";
 import type { ThunkAction } from "@reduxjs/toolkit";
+import { API_PROBLEM_ERROR } from "../../utils/api.ts";
 
 // -----------------------------
 // CONFIG
@@ -61,6 +62,15 @@ import type { ThunkAction } from "@reduxjs/toolkit";
 
 // Diámetros disponibles para elegir barras manuales
 const BAR_DIAMETERS = [10, 12, 16, 20, 25];
+
+// Errores serializados por Redux cuyo mensaje vino del backend y se puede mostrar.
+const isApiProblem = (err: unknown): err is { message: string } =>
+  typeof err === "object" &&
+  err !== null &&
+  "name" in err &&
+  err.name === API_PROBLEM_ERROR &&
+  "message" in err &&
+  typeof err.message === "string";
 
 // Tipo genérico para thunks
 type AppThunk<ReturnType = unknown> = ThunkAction<
@@ -188,7 +198,9 @@ const ResultadosBase: React.FC = () => {
       }
     } catch (err) {
       console.error(`Error en paso "${label}":`, err);
-      setStatusMessage(`Error en: ${label}`);
+      setStatusMessage(
+        isApiProblem(err) ? `Error en: ${label}. ${err.message}` : `Error en: ${label}`
+      );
       return false;
     }
 
