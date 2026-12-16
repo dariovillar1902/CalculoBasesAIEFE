@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 // Importa el contexto que maneja los estados de los ajustes automáticos
 import { useAutomatico } from "../../context/automatico-context";
 // Importa los estilos específicos para este componente
@@ -22,6 +22,16 @@ const AjustesModal: React.FC<AjustesModalProps> = ({ isOpen, onClose }) => {
     setMostrarFormulas, // Función para mostrar/ocultar las fórmulas
   } = useAutomatico();
 
+  // Cierra el modal con la tecla Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [isOpen, onClose]);
+
   // Si el modal no está abierto, no se muestra nada en pantalla
   if (!isOpen) return null;
 
@@ -29,8 +39,14 @@ const AjustesModal: React.FC<AjustesModalProps> = ({ isOpen, onClose }) => {
     // Fondo oscuro que cubre la pantalla y permite cerrar el modal al hacer clic fuera
     <div className="ajustes-modal-backdrop" onClick={onClose}>
       {/* Contenedor principal del modal. El click en este div no cierra el modal */}
-      <div className="ajustes-modal" onClick={(e) => e.stopPropagation()}>
-        <h2>Ajustes</h2>
+      <div
+        className="ajustes-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ajustes-titulo"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 id="ajustes-titulo">Ajustes</h2>
 
         {/* Opción para activar o desactivar el procesamiento automático */}
         <label className="ajuste-item">
@@ -97,7 +113,7 @@ const AjustesModal: React.FC<AjustesModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Botón para cerrar el modal */}
-        <button className="close-btn" onClick={onClose}>
+        <button type="button" className="close-btn" onClick={onClose} autoFocus>
           Cerrar
         </button>
       </div>

@@ -60,13 +60,33 @@ const BasesHormigonTable: React.FC = () => {
   };
 
   // Muestra mensaje de carga mientras se obtienen los datos
-  if (loading) return <p className="text-blue-500 text-lg">Loading...</p>;
+  if (loading)
+    return (
+      <p className="estado-mensaje" role="status">
+        Cargando bases… El servidor de cálculo puede tardar unos segundos en despertar.
+      </p>
+    );
   // Muestra mensaje de error si algo falló
-  if (error) return <p className="text-red-500 text-lg">Error: {error}</p>;
+  if (error)
+    return (
+      <p className="estado-mensaje error" role="alert">
+        No se pudieron cargar las bases: {error}. Recargá la página para reintentar.
+      </p>
+    );
 
   return (
-    <div className="table-wrapper">
-      <div className="table-container">
+    <div className="pagina">
+      <section className="panel table-panel" aria-labelledby="bases-titulo">
+        <div className="table-header">
+          <h1 id="bases-titulo" className="titulo-panel">Bases de hormigón</h1>
+          <span className="table-count">{data.length} guardadas</span>
+        </div>
+        {data.length === 0 && (
+          <p className="table-empty">
+            Todavía no hay bases guardadas. Creá una con “Nueva Base” o importá una planilla.
+          </p>
+        )}
+        <div className="table-container">
         <table className="table">
           <thead>
             <tr>
@@ -85,7 +105,7 @@ const BasesHormigonTable: React.FC = () => {
             {/* Recorre cada base y muestra sus datos en una fila */}
             {data.map((item: BaseHormigon) => (
               <tr key={item.id}>
-                <td>{item.nombre}</td>
+                <th scope="row">{item.nombre}</th>
                 <td>{item.esfuerzoAxil.valor}</td>
                 <td>{item.cargaAdmisible.valor}</td>
                 <td>{item.corteX.valor}</td>
@@ -96,36 +116,43 @@ const BasesHormigonTable: React.FC = () => {
                 <td className="acciones-column">
                   {/* Botón para ver resultados */}
                   <button
+                    type="button"
                     className="icon-square-btn"
                     title="Ver resultados"
+                    aria-label={`Ver resultados ${item.nombre}`}
                     onClick={() => handleViewResults(item.id)}
                   >
-                    <FontAwesomeIcon icon={faChartBar} />
+                    <FontAwesomeIcon icon={faChartBar} aria-hidden="true" />
                   </button>
 
                   {/* Botón para editar la base */}
                   <button
+                    type="button"
                     className="icon-square-btn"
                     title="Editar"
+                    aria-label={`Editar ${item.nombre}`}
                     onClick={() => handleEdit(item.id)}
                   >
-                    <FontAwesomeIcon icon={faPen} />
+                    <FontAwesomeIcon icon={faPen} aria-hidden="true" />
                   </button>
 
                   {/* Botón para eliminar la base */}
                   <button
+                    type="button"
                     className="icon-square-btn danger"
                     title="Eliminar"
+                    aria-label={`Eliminar ${item.nombre}`}
                     onClick={() => handleDelete(item.id)}
                   >
-                    <FontAwesomeIcon icon={faTrash} />
+                    <FontAwesomeIcon icon={faTrash} aria-hidden="true" />
                   </button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
+        </div>
+      </section>
     </div>
   );
 };

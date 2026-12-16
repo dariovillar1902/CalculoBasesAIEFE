@@ -1,3 +1,4 @@
+import type { AxiosError } from "axios";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import api from "../../utils/api";
 
@@ -29,9 +30,9 @@ export const exportBaseHormigonExcel = createAsyncThunk<Blob, number>(
         { responseType: "blob" } // Indica que esperamos un archivo binario
       );
       return response.data; // El archivo exportado
-    } catch (error: any) {
+    } catch (error: unknown) {
       // Se captura el error y se retorna un mensaje entendible
-      return rejectWithValue(error.response?.data || "Error al exportar Excel");
+      return rejectWithValue((error as AxiosError).response?.data || "Error al exportar Excel");
     }
   }
 );
@@ -47,8 +48,8 @@ export const exportBaseHormigonCsv = createAsyncThunk<Blob, number>(
         { responseType: "blob" }
       );
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data || "Error al exportar CSV");
+    } catch (error: unknown) {
+      return rejectWithValue((error as AxiosError).response?.data || "Error al exportar CSV");
     }
   }
 );
@@ -64,8 +65,8 @@ export const exportBaseHormigonPdf = createAsyncThunk<Blob, number>(
         { responseType: "blob" }
       );
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data || "Error al exportar PDF");
+    } catch (error: unknown) {
+      return rejectWithValue((error as AxiosError).response?.data || "Error al exportar PDF");
     }
   }
 );

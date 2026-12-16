@@ -1,68 +1,173 @@
 @import "tailwindcss";
-@use "../../assets/colors" as *;
 
+/* Cartel de obra: paneles de chapa blanca sobre fenólico. Ver DESIGN.md. */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --fenolico: #4f2419;
+  --fenolico-oscuro: #3a1911;
+  --fenolico-claro: #6a3324;
+  --chapa: #fbfbf9;
+  --chapa-2: #f0efeb;
+  --linea: #d6d4cd;
+  --tinta: #16171b;
+  --tinta-2: #4a4b52;
+  --verifica: #1b6e3a;
+  --verifica-fondo: #e6f2ea;
+  --no-verifica: #c4161c;
+  --no-verifica-fondo: #fbe9e9;
+  --radio: 4px;
+  --marco: 2px solid var(--tinta);
+  --salida: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --fuente: "Archivo", system-ui, sans-serif;
+
+  font-family: var(--fuente);
+  font-variation-settings: "wdth" 100;
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  color-scheme: light;
+  color: var(--tinta);
+  background-color: var(--fenolico);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
+  font-variant-numeric: tabular-nums;
+  touch-action: manipulation;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+::selection {
+  background: #f2d4cc;
+  color: var(--tinta);
+}
+
+:focus-visible {
+  outline: 3px solid #f0b429;
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--fenolico-claro);
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Rotulación del cartel: grotesca condensada en mayúsculas. */
+.letra-cartel {
+  font-variation-settings: "wdth" 72;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Panel de chapa: la única superficie de trabajo. */
+.panel {
+  background: var(--chapa);
+  border: var(--marco);
+  border-radius: var(--radio);
+  box-shadow: 0 2px 0 var(--fenolico-oscuro), 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+.pagina {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .pagina {
+    padding-inline: 1.5rem;
   }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+}
+
+.titulo-panel {
+  font-variation-settings: "wdth" 72;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* Botones: relleno sólido = se puede presionar. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radio);
+  font-weight: 700;
+  border: 2px solid var(--tinta);
+  transition: background-color 150ms var(--salida), color 150ms var(--salida), border-color 150ms var(--salida);
+}
+
+.boton-solido {
+  background: var(--tinta);
+  color: var(--chapa);
+}
+
+.boton-solido:hover:not(:disabled) {
+  background: var(--fenolico-claro);
+  border-color: var(--fenolico-claro);
+}
+
+.boton-borde {
+  background: var(--chapa);
+  color: var(--tinta);
+}
+
+.boton-borde:hover:not(:disabled) {
+  background: var(--chapa-2);
+}
+
+.boton:disabled {
+  opacity: 0.55;
+}
+
+.estado-mensaje {
+  color: var(--chapa);
+  font-size: 1.125rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.estado-mensaje.error {
+  background: var(--chapa);
+  color: var(--no-verifica);
+  border: var(--marco);
+  border-radius: var(--radio);
+  max-width: 40rem;
+  margin: 2rem auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
   }
 }

@@ -1,236 +1,358 @@
-@use "../../assets/colors" as *;
-// Styling for the container holding the formula
+// Bloques de cálculo: paneles de chapa con fórmulas en negro sobre blanco.
 .katex-container {
-  background-color: white;
-  margin-top: 20px;
-  padding: 10px;
-  border-radius: 5px;
+  background-color: var(--chapa);
+  border: var(--marco);
+  border-radius: var(--radio);
+  margin-top: 1.25rem;
+  padding: 0 1.25rem 0.5rem;
   display: block;
-  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
-  width: 85%;
+  width: 100%;
+  max-width: 64rem;
+  box-shadow: 0 2px 0 var(--fenolico-oscuro), 0 10px 24px -12px rgba(0, 0, 0, 0.6);
   overflow-wrap: break-word;
   word-break: break-word;
-  white-space: normal;
 
   .katex-display {
-    overflow-wrap: break-word;
-    white-space: normal;
+    overflow-x: auto;
+    overflow-y: hidden;
     max-width: 100%;
+    margin: 0.5rem 0;
+    padding-block: 0.25rem;
   }
 
   .katex,
   p,
   h3,
   pre {
-    color: black !important;
+    color: var(--tinta) !important;
   }
 }
 
-// Layout styles
 .resultados-base {
-  width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px;
-  background-color: #e2e8f0;
+}
 
-  h2,
-  h3 {
-    font-weight: bold;
-    color: #374151;
-    margin-bottom: 16px;
+// ---------- Cartel de la base ----------
+
+.cartel {
+  width: 100%;
+  max-width: 64rem;
+  overflow: hidden;
+}
+
+.cartel-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: var(--tinta);
+  color: var(--chapa);
+  font-variation-settings: "wdth" 72;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 2rem;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.cartel-rotulo {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #d9d6cf;
+}
+
+.cartel-filas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  margin: 0;
+  border-bottom: var(--marco);
+}
+
+.cartel-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.625rem 1.25rem;
+  border-bottom: 1px solid var(--linea);
+
+  dt {
+    font-variation-settings: "wdth" 72;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    color: var(--tinta-2);
   }
 
-  h2 {
-    font-size: 1.75rem;
-  }
-
-  .progress-bar-container {
-    width: 75%;
-    background-color: #d1d5db;
-    border-radius: 8px;
-    height: 24px;
-    margin-bottom: 16px;
-
-    .progress-bar {
-      background-color: #2563eb;
-      height: 100%;
-      border-radius: 8px;
-      transition: width 0.3s ease-in-out;
-    }
-  }
-
-  .status-message {
-    margin-top: 16px;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #374151;
-  }
-
-  .result-list {
-    width: 100%;
-    margin-top: 24px;
-
-    li {
-      padding: 16px;
-      border-radius: 8px;
-      background-color: white;
-      box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-      margin-bottom: 12px;
-
-      h3 {
-        font-weight: bold;
-        margin-bottom: 8px;
-      }
-
-      pre {
-        font-family: monospace;
-        background-color: #f3f4f6;
-        padding: 8px;
-        border-radius: 6px;
-      }
-    }
-  }
-
-  .dimensiones-container,
-  .verificacion-container,
-  .cuantia-container,
-  .punzonado-container,
-  .corte-container,
-  .armadura-container,
-  .esfuerzos-container {
-    text-align: center;
-    margin-bottom: 20px;
-  }
-
-  .dimensiones-title,
-  .verificacion-title,
-  .cuantia-title,
-  .punzonado-title,
-  .corte-title,
-  .armadura-title,
-  .esfuerzos-title {
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 15px;
-  }
-
-  .dimensiones-item,
-  .verificacion-item,
-  .cuantia-item,
-  .punzonado-item,
-  .corte-item,
-  .armadura-item,
-  .esfuerzos-item {
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-  }
-
-  .dimensiones-item h3,
-  .verificacion-item h3,
-  .cuantia-item h3,
-  .punzonado-item h3,
-  .corte-item h3,
-  .armadura-item h3,
-  .esfuerzos-item h3 {
-    font-weight: bold;
-    font-size: 18px;
-  }
-
-  .dimensiones-item p,
-  .verificacion-item p,
-  .cuantia-item p,
-  .punzonado-item p,
-  .corte-item p,
-  .armadura-item p,
-  .esfuerzos-item p {
-    font-size: 16px;
-  }
-
-  .diagramas-container {
-    display: flex;
-    margin-top: 30px;
-
-    h3 {
-      color: $black;
-      text-align: center;
-      font-size: 24px;
-      font-weight: bold;
-    }
+  dd {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
   }
 }
+
+.cartel-unidad {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--tinta-2);
+}
+
+.cartel-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.export-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.diametros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-left: auto;
+}
+
+.diametro {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.diametro-select {
+  min-height: 2.75rem;
+  width: 7.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  background: #ffffff;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+}
+
+// Barra de progreso con una estación por paso.
+.progress-bar-container {
+  position: relative;
+  height: 14px;
+  margin: 0 1.25rem;
+  background: var(--chapa-2);
+  border: 2px solid var(--tinta);
+  border-radius: 2px;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(100% / var(--estaciones) - 2px),
+      var(--tinta) calc(100% / var(--estaciones) - 2px),
+      var(--tinta) calc(100% / var(--estaciones))
+    );
+    pointer-events: none;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background-color: var(--verifica);
+    transition: width 300ms var(--salida);
+  }
+}
+
+.status-message {
+  margin: 0;
+  padding: 0.625rem 1.25rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.resultados-steps {
+  width: 100%;
+  max-width: 64rem;
+}
+
+// ---------- Bloques de fórmula ----------
 
 .formulas-container {
   display: flex;
   justify-content: center;
 }
 
-.fade-in {
-  width: 100%;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: fadeIn 0.6s ease-out forwards;
+.dimensiones-container,
+.verificacion-container,
+.cuantia-container,
+.punzonado-container,
+.corte-container,
+.armadura-container,
+.esfuerzos-container {
+  text-align: left;
 }
 
-@keyframes fadeIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.dimensiones-title,
+.verificacion-title,
+.cuantia-title,
+.punzonado-title,
+.corte-title,
+.armadura-title,
+.esfuerzos-title {
+  margin: 0 -1.25rem 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: var(--marco);
+  font-variation-settings: "wdth" 72;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1.375rem;
+  line-height: 1.1;
 }
 
-.dimensiones-item {
-  display: flex;
-  flex-wrap: wrap; // allow wrapping
-  gap: 20px;
-  justify-content: center;
-  padding-bottom: 1rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid #ddd;
-
-  .katex-display {
-    flex: 1 1 100%; // let each formula take full width if needed
-    white-space: normal;
-  }
+.dimensiones-item,
+.verificacion-item,
+.cuantia-item,
+.punzonado-item,
+.corte-item,
+.armadura-item,
+.esfuerzos-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--linea);
 
   &:last-child {
-    border-bottom: none; // remove from last block
-    margin-bottom: 0;
-    padding-bottom: 0;
+    border-bottom: none;
   }
+
+  > h3:first-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  > div,
+  > span,
+  > p,
+  .katex-display {
+    grid-column: 1 / -1;
+  }
+
+  // Resultado: grande, a la derecha, como en una memoria de cálculo.
+  > h3:last-of-type:not(:first-child) {
+    grid-column: 3;
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  > .arrowIcon {
+    grid-column: 2;
+  }
+
+  .formula-reference {
+    grid-column: 1 / -1;
+    font-size: 0.8125rem;
+    color: var(--tinta-2) !important;
+  }
+}
+
+.arrowIcon {
+  color: var(--tinta-2);
+}
+
+.checkIcon {
+  color: var(--verifica) !important;
+  margin-left: 0.375rem;
+}
+
+.xMarkIcon {
+  color: var(--no-verifica) !important;
+  margin-left: 0.375rem;
+}
+
+// ---------- Diagramas: las únicas láminas con color ----------
+
+.diagramas-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.estructura-diagrama {
+  background: #ffffff;
+  border: var(--marco);
+  border-radius: var(--radio);
+  padding: 0.75rem;
+  max-width: 100%;
+  overflow-x: auto;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-variation-settings: "wdth" 72;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 1.125rem;
+    color: var(--tinta);
+  }
+}
+
+// ---------- Estados ----------
+
+.carga-inicial {
+  color: var(--chapa);
+  text-align: center;
+  padding: 3rem 1rem;
 }
 
 .spinner {
-  border: 6px solid #f3f3f3; /* Light grey */
-  border-top: 6px solid #3498db; /* Blue */
+  border: 5px solid rgba(251, 251, 249, 0.25);
+  border-top-color: var(--chapa);
   border-radius: 50%;
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   animation: spin 1s linear infinite;
-  margin: 50px auto; /* Center it */
+  margin: 0 auto 1rem;
 }
 
 @keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
+  to {
     transform: rotate(360deg);
   }
 }
 
+// Única entrada: cada bloque aparece al completarse su paso.
 .fade-in {
-  opacity: 0;
-  transform: translateY(10px);
-  animation: fadeIn 0.6s forwards;
+  width: 100%;
+  animation: bloqueEntrada 300ms var(--salida) both;
 }
 
-@keyframes fadeIn {
+@keyframes bloqueEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
